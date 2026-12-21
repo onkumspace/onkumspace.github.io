@@ -1,0 +1,55 @@
+# 온꿈 스페이스 3종 세트 (2026-12-21)
+
+리틀리(`litt.ly/onkumspace`)를 대체하는 온꿈 스페이스 자체 공식 웹 3종.
+브랜드 완전 분리 — 타 브랜드명·`AI` 표기 0건. (이 문서와 `tools/` 는 배포에 포함하지 않아도 됩니다.)
+
+## 구성
+
+| 페이지 | 파일 | 주소(배포 시) | 내용 |
+|---|---|---|---|
+| 공식 미니 홈페이지 | `index.html` | `/` | 히어로 · 강마을 인용구 · 세계관(루나·크로미·강마을) · 대표 영상 6 · 공식 채널 5 · 링크 허브/전자명함 연결 |
+| 링크 허브 | `hub/index.html` | `/hub/` | 5채널 큰 버튼(YouTube·Instagram·TikTok·Facebook·Threads) · 대표 영상 3 · 더 알아보기 |
+| 전자명함 | `card/index.html` | `/card/` | 럭셔리 카드 비주얼 · 연락처 저장(`onkum-space.vcf`) · QR 코드(다이얼로그) · 공식 핸들 5(이동+복사) |
+| 미니 홈 별칭 | `home/index.html` | `/home/` | 루트(`/`)로 자동 이동 |
+
+- 공용 자산: `assets/onkum.css`(디자인 시스템·3단계 톤) · `assets/onkum.js`(톤·언어 전환, 복사·공유, QR 다이얼로그, 스크롤 리빌)
+- 이미지: `assets/img/` (엠블럼·루나·크로미·강마을·대표 영상 9:16 썸네일·OG 1200×630·QR·별 배경)
+- `card/onkum-space.vcf` — 연락처(이름·공식 채널 5) 저장용 vCard 3.0
+- `robots.txt` · `sitemap.xml` · `llms.txt` · `.nojekyll`
+- `site.config` — 현재 기준 주소 `https://onkumspace.github.io`
+
+## 디자인
+
+- **컨셉**: Midnight Aurora — 깊은 남색 밤하늘 · 오로라 청록 · 별빛 골드 · 따뜻한 아이보리
+- **3단계 톤**: `light`(아이보리) / `deep`(미드나잇 네이비, 기본) / `dark`(옵시디언) — 상단 우측 도트로 전환, `localStorage` 유지
+- **3개 언어**: KO / EN / JA — 상단 언어 칩으로 즉시 전환(`data-i18n`), `<html lang>`·`<title>` 동기화
+- **타이포**: Cormorant Garamond + Noto Serif KR/JP(디스플레이) · Manrope + Noto Sans KR/JP(본문)
+- **모션**: 스크롤 리빌·엠블럼 숨쉬기·별 반짝임·카드 포일 스윕, `prefers-reduced-motion` 존중
+- **모바일 1순위**(390px): 채널 카드 세로 리스트·필름 가로 스냅 스크롤·44px 이상 터치 영역 / 1440px: 5열 채널 그리드·6열 필름 스트립·가로형 명함
+
+## 검증
+
+`scripts/qa_onkum_hub_1221.py` (Playwright, 로컬 정적 서버):
+
+```
+LD_LIBRARY_PATH=/workspace/.local/syslib python3 scripts/qa_onkum_hub_1221.py
+```
+
+- 3페이지 × 390/1440 × 3톤 × 3언어: 콘솔 오류 0 · 페이지 오류 0 · 자산 실패 0 · 가로 넘침 0px · 깨진 이미지 0
+- 5채널 링크 전 페이지 탑재(외부 링크 `target=_blank rel=noopener`) 확인
+- 전자명함: `.vcf` 200 · 다운로드 속성 · QR 다이얼로그 열기/닫기 · 복사 토스트 · QR 디코드(`https://onkumspace.github.io/hub/`)
+- 결과: `audit/onkum-hub-1221/qa.json`, 스크린샷: `screenshots/onkum-hub-1221/` (18장 + QR 다이얼로그 1장)
+
+## 배포
+
+1순위 GitHub Pages `https://onkumspace.github.io/` (무료):
+- 방법 A: 연결된 GitHub 계정에서 무료 조직 `onkumspace` 생성 → 공개 저장소 `onkumspace.github.io` 에 이 폴더 전체 업로드 → Settings → Pages → main / root. 커밋 작성자는 `Onkkum Space <onkumspace@users.noreply.github.com>` 로 지정(계정명 노출 0).
+- 방법 B: 새 GitHub 계정 `onkumspace` 개설(이메일 인증 필요) → 같은 이름의 공개 저장소 `onkumspace.github.io`.
+
+다른 주소로 배포할 경우:
+
+```
+python3 work/onkum-hub/tools/set-site-url.py https://onkumspace.pages.dev
+```
+
+→ canonical·OG·JSON-LD·vCard·sitemap·llms.txt·QR 이 한 번에 교체됩니다.

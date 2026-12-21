@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Onkkum Space;;;
+FN:온꿈 스페이스 | Onkkum Space
+ORG:ONKKUM SPACE
+TITLE:Official Entertainment Hub
+NOTE:루나 · 크로미 · 강마을 — ONKKUM SPACE Official
+URL:https://onkumspace.github.io/
+item1.URL:https://www.youtube.com/@onkumspace
+item1.X-ABLabel:YouTube
+item2.URL:https://www.instagram.com/___onkkum_space/
+item2.X-ABLabel:Instagram
+item3.URL:https://www.tiktok.com/@onkkumspace
+item3.X-ABLabel:TikTok
+item4.URL:https://www.facebook.com/onkumspace
+item4.X-ABLabel:Facebook
+item5.URL:https://www.threads.com/@onkumspace
+item5.X-ABLabel:Threads
+END:VCARD
