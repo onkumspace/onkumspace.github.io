@@ -590,7 +590,26 @@ html[data-tone="light"] .ch-card[data-ch="threads"]   { --ch-color: #4E5A72; }
 @media (min-width: 1000px) {
   .film-row.six { grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .film-row.six .film-t { font-size: 15.5px; }
+  .film-row.four { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .film-row.four .film-t { font-size: 16.5px; }
 }
+.film-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #14100A;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.2;
+}
+html[data-tone="light"] .film-badge { color: #FFF8EA; }
+.films-foot { display: flex; justify-content: center; margin-top: 20px; }
+.films-foot .btn { min-height: 44px; }
 
 /* ============================================================
    LINK TILES

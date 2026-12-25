@@ -35,7 +35,7 @@ window.ONKUM_I18N = {
     'card.sub': '루나 · 크로미 · 강마을',
     'btn.save': '연락처에 저장',
     'btn.qr': 'QR 코드',
-    'card.note': '연락처 앱에 이름과 공식 채널 다섯 개가 함께 저장됩니다.',
+    'card.note': '연락처 앱에 이름과 공식 채널 다섯 개, 이메일이 함께 저장됩니다.',
     'handles.title': '공식 핸들',
     'handles.sub': '채널로 바로 이동하거나, 복사 버튼으로 핸들을 복사할 수 있습니다.',
     'btn.hub': '링크 허브 열기',
@@ -54,7 +54,7 @@ window.ONKUM_I18N = {
     'card.sub': 'LUNA · CHROMIE · GANGMAEUL',
     'btn.save': 'Save to Contacts',
     'btn.qr': 'QR Code',
-    'card.note': 'Saves the name and all five official channels to your contacts.',
+    'card.note': 'Saves the name, all five official channels and the email to your contacts.',
     'handles.title': 'Official Handles',
     'handles.sub': 'Open a channel right away, or copy its handle with the Copy button.',
     'btn.hub': 'Open Link Hub',
@@ -73,13 +73,13 @@ window.ONKUM_I18N = {
     'card.sub': 'ルナ・クロミ・カンマウル',
     'btn.save': '連絡先に保存',
     'btn.qr': 'QRコード',
-    'card.note': '連絡先アプリに名前と5つの公式チャンネルが保存されます。',
+    'card.note': '連絡先アプリに名前と5つの公式チャンネル、メールアドレスが保存されます。',
     'handles.title': '公式ハンドル',
     'handles.sub': 'チャンネルを開くか、コピーボタンでハンドルをコピーできます。',
     'btn.hub': 'リンクハブを開く',
     'btn.home': 'ミニホームページ',
     'tile.hub.d': '5つの公式チャンネルと代表映像',
-    'tile.home.d': 'ルナ・クロミ・江村の世界観と代表映像',
+    'tile.home.d': 'ルナ・クロミ・カンマウルの世界観と代表映像',
     'qr.title': 'QRコード',
     'qr.desc': 'カメラでスキャンするとリンクハブが開きます。',
     'qr.copylink': 'リンクをコピー',
@@ -214,6 +214,14 @@ window.ONKUM_I18N = {
           </a>
           <button class="copy-btn" type="button" data-copy="@onkumspace" data-i18n-aria="copy.aria" aria-label="핸들 복사"><span data-i18n="copy">복사</span></button>
         </div>
+        <div class="handle-row reveal d3" data-ch="email">
+          <a class="hr-link" href="mailto:onkkumspace@gmail.com" aria-label="Email onkkumspace@gmail.com">
+            <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span>
+            <span class="hr-txt"><strong>Email</strong><em>onkkumspace@gmail.com</em></span>
+            <span class="hr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+          </a>
+          <button class="copy-btn" type="button" data-copy="onkkumspace@gmail.com" data-i18n-aria="copy.aria" aria-label="핸들 복사"><span data-i18n="copy">복사</span></button>
+        </div>
       </div>
     </div>
   </section>
@@ -246,6 +254,7 @@ window.ONKUM_I18N = {
     <div class="foot-links">
       <a href="../" data-i18n="nav.home">홈</a>
       <a href="../hub/" data-i18n="nav.hub">링크 허브</a>
+      <a href="mailto:onkkumspace@gmail.com">onkkumspace@gmail.com</a>
     </div>
     <p class="foot-note" style="margin-top:10px"><span data-i18n="foot.rights">© 2026 ONKKUM SPACE</span></p>
   </div>
