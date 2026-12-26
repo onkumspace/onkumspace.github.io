@@ -167,7 +167,7 @@
 
     document.addEventListener('click', function (ev) {
       var t = ev.target;
-      var el = t && t.closest ? t.closest('[data-copy],[data-open-qr],[data-close-qr],[data-open-chat]') : null;
+      var el = t && t.closest ? t.closest('[data-copy],[data-open-qr],[data-close-qr],[data-open-chat],[data-open-motion],[data-close-motion]') : null;
       if (!el) return;
       if (el.hasAttribute('data-copy')) {
         var val = el.getAttribute('data-copy');
@@ -181,11 +181,38 @@
       } else if (el.hasAttribute('data-open-chat')) {
         var topic = parseInt(el.getAttribute('data-open-chat'), 10);
         if (window.OkkumChat && window.OkkumChat.open) window.OkkumChat.open(isNaN(topic) ? null : topic);
+      } else if (el.hasAttribute('data-open-motion')) {
+        var mdlg = document.getElementById('motionDlg');
+        if (mdlg && mdlg.showModal) {
+          mdlg.showModal();
+          var mv = document.getElementById('motionBig');
+          if (mv) { try { mv.currentTime = 0; var mp = mv.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {} }
+        }
+      } else if (el.hasAttribute('data-close-motion')) {
+        var mdlg2 = document.getElementById('motionDlg');
+        if (mdlg2 && mdlg2.open) mdlg2.close();
       }
     });
 
     var dlg = document.getElementById('qrDlg');
     if (dlg) dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+
+    /* 5-second motion logo dialog (2026-12-26) */
+    var mdig = document.getElementById('motionDlg');
+    if (mdig) {
+      mdig.addEventListener('click', function (ev) { if (ev.target === mdig) mdig.close(); });
+      mdig.addEventListener('close', function () {
+        var mv = document.getElementById('motionBig');
+        if (mv) { try { mv.pause(); } catch (e) {} }
+      });
+    }
+    /* prefers-reduced-motion → stop the looping logo videos (poster stays visible) */
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var mvs = document.querySelectorAll('.idcard-motion-video,.cml-video');
+        for (var mi = 0; mi < mvs.length; mi++) { try { mvs[mi].pause(); } catch (e) {} }
+      }
+    } catch (e) {}
 
     var revealNodes = document.querySelectorAll('.reveal');
     if (revealNodes.length && 'IntersectionObserver' in window) {
