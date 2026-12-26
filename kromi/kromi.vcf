@@ -1,0 +1,20 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;KROMI;;;
+FN:KROMI (크로미) - Onkkum Space
+ORG:ONKKUM SPACE
+TITLE:Vocal Coach · Artist
+NOTE:KROMI — vocal coach and former dentist. Songs: After Blue Hour / Take the Light. Official Onkkum Space artist card.
+EMAIL;TYPE=INTERNET:onkkumspace@gmail.com
+URL:https://onkumspace.github.io/kromi/
+item1.URL:https://onkumspace.github.io/hub/
+item1.X-ABLabel:Link Hub
+item2.URL:https://www.youtube.com/@onkumspace
+item2.X-ABLabel:YouTube
+item3.URL:https://www.instagram.com/___onkkum_space/
+item3.X-ABLabel:Instagram
+item4.URL:https://www.tiktok.com/@onkkumspace
+item4.X-ABLabel:TikTok
+item5.URL:https://x.com/onkumspace
+item5.X-ABLabel:X
+END:VCARD

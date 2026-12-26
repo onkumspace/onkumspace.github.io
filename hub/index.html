@@ -49,12 +49,14 @@ window.ONKUM_I18N = {
     'explore.home': '공식 미니 홈페이지',
     'explore.home.d': '루나 · 크로미 · 강마을 세계관과 대표 영상',
     'explore.card': '전자명함',
-    'explore.card.d': '연락처에 저장(.vcf) · QR 코드 · 공식 핸들'
+    'explore.card.d': '연락처에 저장(.vcf) · QR 코드 · 공식 핸들',
+    'explore.luna': '루나 아티스트 명함', 'explore.luna.d': '축하 영상 · 콜라보 문의 · 공식 채널 5곳',
+    'explore.kromi': '크로미 아티스트 명함', 'explore.kromi.d': '축하 영상 · 콜라보 문의 · 공식 채널 5곳'
   },
   en: {
     'meta.title': 'Onkkum Space — Official Link Hub',
     'hero.title': 'Onkkum Space',
-    'hero.tag': 'Bunny singer LUNA, dentist-turned-vocal-coach CHROMIE, and the friends of Gangmaeul. Every official channel in one place.',
+    'hero.tag': 'Bunny singer LUNA, dentist-turned-vocal-coach KROMI, and the friends of Gangmaeul. Every official channel in one place.',
     'hero.cta': 'Explore channels',
     'channels.title': 'Official Channels',
     'channels.sub': 'Tap a channel to open it right away.',
@@ -70,9 +72,11 @@ window.ONKUM_I18N = {
     'film.3.m': 'The lion and the cat, with a twist',
     'explore.title': 'Explore More',
     'explore.home': 'Official Mini Homepage',
-    'explore.home.d': 'The world of LUNA, CHROMIE & Gangmaeul, and featured films',
+    'explore.home.d': 'The world of LUNA, KROMI & Gangmaeul, and featured films',
     'explore.card': 'Digital Card',
-    'explore.card.d': 'Save contact (.vcf) · QR code · official handles'
+    'explore.card.d': 'Save contact (.vcf) · QR code · official handles',
+    'explore.luna': 'Luna — Artist Card', 'explore.luna.d': 'Greeting videos · collaborations · five official channels',
+    'explore.kromi': 'Kromi — Artist Card', 'explore.kromi.d': 'Greeting videos · collaborations · five official channels'
   },
   ja: {
     'meta.title': 'オンクム・スペース 公式リンクハブ | ONKKUM SPACE',
@@ -95,7 +99,9 @@ window.ONKUM_I18N = {
     'explore.home': '公式ミニホームページ',
     'explore.home.d': 'ルナ・クロミ・カンマウルの世界観と代表映像',
     'explore.card': 'デジタル名刺',
-    'explore.card.d': '連絡先に保存(.vcf)・QRコード・公式ハンドル'
+    'explore.card.d': '連絡先に保存(.vcf)・QRコード・公式ハンドル',
+    'explore.luna': 'ルナ アーティスト名刺', 'explore.luna.d': 'お祝い動画・コラボのご相談・公式チャンネル5つ',
+    'explore.kromi': 'クロミ アーティスト名刺', 'explore.kromi.d': 'お祝い動画・コラボのご相談・公式チャンネル5つ'
   }
 };
 </script>
@@ -276,6 +282,16 @@ window.ONKUM_I18N = {
           <span class="tile-txt"><strong data-i18n="explore.card">전자명함</strong><span data-i18n="explore.card.d">연락처에 저장(.vcf) · QR 코드 · 공식 핸들</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
+        <a class="tile reveal d2" href="../luna/">
+          <img src="../assets/img/luna-portrait.webp" alt="" width="46" height="46" loading="lazy" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;border:1px solid var(--line-strong)">
+          <span class="tile-txt"><strong data-i18n="explore.luna">루나 아티스트 명함</strong><span data-i18n="explore.luna.d">축하 영상 · 콜라보 문의 · 공식 채널 5곳</span></span>
+          <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tile reveal d3" href="../kromi/">
+          <img src="../assets/img/kromi-portrait.webp" alt="" width="46" height="46" loading="lazy" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;border:1px solid var(--line-strong)">
+          <span class="tile-txt"><strong data-i18n="explore.kromi">크로미 아티스트 명함</strong><span data-i18n="explore.kromi.d">축하 영상 · 콜라보 문의 · 공식 채널 5곳</span></span>
+          <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -290,6 +306,8 @@ window.ONKUM_I18N = {
     <div class="foot-links">
       <a href="../" data-i18n="nav.home">홈</a>
       <a href="../card/" data-i18n="nav.card">전자명함</a>
+      <a href="../luna/">LUNA</a>
+      <a href="../kromi/">KROMI</a>
       <a href="mailto:onkkumspace@gmail.com">onkkumspace@gmail.com</a>
     </div>
     <p class="foot-note" style="margin-top:10px"><span data-i18n="foot.rights">© 2026 ONKKUM SPACE</span></p>
