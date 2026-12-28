@@ -1458,7 +1458,7 @@ section[id] { scroll-margin-top: 104px; }
 
 /* ============================================================
    2026-12-28 (2) · MOBILE UI QUALITY UPGRADE
-   장 회장님 지시(캡처 31745 · 31670 크리스탈 완전체 기준)
+   (크리스탈 완전체 기준 · 모바일 캡처 반영)
    · 헤더 2줄 유리 알약 정렬(로고 · 언어 · 4색 구슬 · 메뉴)
    · 컬러풀 그라데이션 정사각형 채널 아이콘 + 유리 카드(글라스모피즘)
    · 핸들 · 이메일 한 줄 고정(줄바꿈 0) · 쫀쫀한 여백 · 버튼 비율 통일
@@ -1749,4 +1749,91 @@ html[data-tone="pink"]  { --head-bg: rgba(251, 239, 243, .94); }
   .brand-text b { font-size: 13.5px; }
   .langsel select, .cc-lang select { max-width: 82px; }
   .tone button { width: 18px; height: 18px; }
+}
+
+/* ============================================================
+   COLLAB 01 · 강마을 × 쇼츠 에볼브 & 글로벌 캐릭터·모델 에이전시 (2026-12-29)
+   ============================================================ */
+.collab-card,
+.agency-card {
+  border-radius: 26px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-brd);
+  box-shadow: var(--glass-shadow), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.collab-card { display: grid; gap: 0; overflow: hidden; }
+.collab-media {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 16px auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #050a14;
+  box-shadow: var(--shadow-soft);
+}
+.collab-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.collab-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  padding: 4px 9px; border-radius: 999px;
+  background: var(--gold); color: #14100A;
+  font-size: 10px; font-weight: 800; letter-spacing: .14em; line-height: 1.3;
+}
+html[data-tone="light"] .collab-badge,
+html[data-tone="pink"] .collab-badge { color: #FFF8EA; }
+.collab-snd {
+  position: absolute; right: 10px; top: 10px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 34px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .30);
+  background: rgba(6, 12, 24, .55); color: #fff;
+  font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .01em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: transform .2s var(--ease), border-color .2s;
+}
+.collab-snd:hover { border-color: var(--gold); }
+.collab-snd:active { transform: scale(.96); }
+.collab-snd-ic { font-size: 12px; line-height: 1; }
+.collab-body { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+.collab-kicker { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .24em; color: var(--gold); }
+.collab-h { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(21px, 4vw, 27px); line-height: 1.3; letter-spacing: -.005em; }
+.collab-p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--text-2); }
+
+.agency-card { margin-top: 16px; padding: 24px 20px 22px; }
+.agency-eyebrow { margin: 0 0 8px; font-size: 10px; font-weight: 800; letter-spacing: .22em; line-height: 1.5; color: var(--gold); }
+.agency-title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(22px, 4.4vw, 30px); line-height: 1.28; }
+.agency-lead { margin: 8px 0 0; font-size: 13.5px; line-height: 1.78; color: var(--text-2); }
+.agency-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.agency-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 14px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--chip);
+}
+.agency-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-serif); font-size: 12px; font-weight: 700;
+  color: var(--gold); border: 1px solid var(--line-strong);
+}
+.agency-item strong { display: block; font-family: var(--font-serif); font-weight: 600; font-size: 18px; line-height: 1.3; }
+.agency-d { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.agency-cta { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.agency-cta .btn { min-height: 48px; }
+.agency-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+@media (min-width: 760px) {
+  .collab-card { grid-template-columns: 280px minmax(0, 1fr); align-items: center; }
+  .collab-media { margin: 18px 0 18px 18px; max-width: none; }
+  .collab-body { padding: 24px 30px; }
+  .agency-card { padding: 30px 32px 28px; }
+  .agency-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agency-cta { flex-direction: row; }
+  .agency-cta .btn { flex: 1; }
+  .agency-note { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collab-snd { transition: none; }
 }
