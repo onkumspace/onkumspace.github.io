@@ -1837,3 +1837,10 @@ html[data-tone="pink"] .collab-badge { color: #FFF8EA; }
 @media (prefers-reduced-motion: reduce) {
   .collab-snd { transition: none; }
 }
+
+/* ---------- 좁은 폰(≤460px): 메뉴가 5개(매거진 추가)가 되어도 대부분 한 줄에 들어가게 ---------- */
+@media (max-width: 460px) {
+  .pnav { gap: 0; }
+  .pnav a { font-size: 10px; padding: 5px 5px; letter-spacing: 0; }
+  .pnav .appbtn { font-size: 9px; padding: 2px 5px; }
+}

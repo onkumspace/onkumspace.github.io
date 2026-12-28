@@ -11,8 +11,11 @@
 | 링크 허브 | `hub/index.html` | `/hub/` | 5채널 큰 버튼(YouTube·Instagram·TikTok·Facebook·Threads) · 대표 영상 3 · 더 알아보기 |
 | 전자명함 | `card/index.html` | `/card/` | 럭셔리 카드 비주얼 · 연락처 저장(`onkum-space.vcf`) · QR 코드(다이얼로그) · 공식 핸들 5(이동+복사) |
 | 미니 홈 별칭 | `home/index.html` | `/home/` | 루트(`/`)로 자동 이동 |
+| 온꿈 매거진 | `magazine/index.html` | `/magazine/` | 공식 저널 ISSUE 01 — 💼 비즈니스(Business & Portal) · ✨ 스토리(Story & World) 두 파트, 카테고리 필터 |
+| 매거진 · 비즈니스 1호 | `magazine/business-01/index.html` | `/magazine/business-01/` | 「전자명함 한 장이 문이 된다」 — 명함 → 캐릭터 → 강마을 포탈 → 현실 무대, 글로벌 B2B 에이전시 & 협업 허브 (Article·FAQPage·HowTo JSON-LD) |
+| 매거진 · 스토리 1호 | `magazine/story-01/index.html` | `/magazine/story-01/` | 「치과의사 크로미와 강마을의 10년, 그리고 귀환」 가시놉시스 1호 — 핵심 전개 비공개 · 저작권 고지 · 판권 문의 |
 
-- 공용 자산: `assets/onkum.css`(디자인 시스템·3단계 톤) · `assets/onkum.js`(톤·언어 전환, 복사·공유, QR 다이얼로그, 스크롤 리빌)
+- 공용 자산: `assets/onkum.css`(디자인 시스템·3단계 톤) · `assets/onkum.js`(톤·언어 전환, 복사·공유, QR 다이얼로그, 스크롤 리빌) · `assets/magazine.css` · `assets/magazine.js`(매거진 전용 — 15개국어 공통 UI · 한/영 본문 전환 `.tx-ko`/`.tx-en` · 카테고리 필터)
 - 이미지: `assets/img/` (엠블럼·루나·크로미·강마을·대표 영상 9:16 썸네일·OG 1200×630·QR·별 배경)
 - `card/onkum-space.vcf` — 연락처(이름·공식 채널 5) 저장용 vCard 3.0
 - `robots.txt` · `sitemap.xml` · `llms.txt` · `.nojekyll`
