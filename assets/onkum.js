@@ -149,9 +149,8 @@
     if (sel) {
       sel.addEventListener('change', function () { applyLang(sel.value); });
     }
-    var savedLang = store(LANG_KEY);
     var savedTone = store(TONE_KEY);
-    applyLang(savedLang || detectLang());
+    applyLang(detectLang());   /* ?lang= → 저장 → 브라우저 언어 → ko */
     applyTone(savedTone || document.documentElement.getAttribute('data-tone') || 'deep');
 
     document.addEventListener('click', function (ev) {
