@@ -1455,3 +1455,298 @@ section[id] { scroll-margin-top: 104px; }
 
 /* 긴 번역 문구에서도 상단 메뉴가 가로 넘침 없이 줄바꿈되게 */
 .pnav { flex-wrap: wrap; row-gap: 2px; }
+
+/* ============================================================
+   2026-12-28 (2) · MOBILE UI QUALITY UPGRADE
+   장 회장님 지시(캡처 31745 · 31670 크리스탈 완전체 기준)
+   · 헤더 2줄 유리 알약 정렬(로고 · 언어 · 4색 구슬 · 메뉴)
+   · 컬러풀 그라데이션 정사각형 채널 아이콘 + 유리 카드(글라스모피즘)
+   · 핸들 · 이메일 한 줄 고정(줄바꿈 0) · 쫀쫀한 여백 · 버튼 비율 통일
+   · 떠 있는 💬 상담 버튼이 맨 아래 내용을 가리지 않게 하단 여백 확보
+   ============================================================ */
+
+:root { --pad: clamp(16px, 5vw, 40px); }
+
+/* ---------- 유리(glass) 공통 토큰 ---------- */
+:root,
+html[data-tone="deep"] {
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .028));
+  --glass-bg-2: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015));
+  --glass-row: linear-gradient(155deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .022));
+  --glass-brd: rgba(245, 224, 184, .20);
+  --glass-brd-hover: rgba(245, 224, 184, .50);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .16);
+  --glass-shadow: 0 18px 40px -26px rgba(0, 0, 0, .82);
+  --glass-blur: blur(18px) saturate(160%);
+  --pill-on: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07));
+  --pill-on-brd: rgba(245, 224, 184, .44);
+  --appbtn-bg: linear-gradient(135deg, rgba(240, 207, 142, .26), rgba(240, 207, 142, .06));
+}
+html[data-tone="dark"] {
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .022));
+  --glass-bg-2: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .012));
+  --glass-row: linear-gradient(155deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .016));
+  --glass-brd: rgba(232, 195, 119, .18);
+  --glass-brd-hover: rgba(232, 195, 119, .46);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .12);
+  --glass-shadow: 0 18px 40px -26px rgba(0, 0, 0, .92);
+  --pill-on: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05));
+  --pill-on-brd: rgba(232, 195, 119, .42);
+  --appbtn-bg: linear-gradient(135deg, rgba(227, 187, 107, .24), rgba(227, 187, 107, .05));
+}
+html[data-tone="light"] {
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .62));
+  --glass-bg-2: linear-gradient(160deg, rgba(255, 255, 255, .68), rgba(255, 255, 255, .34));
+  --glass-row: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .64));
+  --glass-brd: rgba(16, 32, 62, .10);
+  --glass-brd-hover: rgba(16, 32, 62, .28);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .96);
+  --glass-shadow: 0 18px 38px -26px rgba(18, 32, 60, .36);
+  --glass-blur: blur(16px) saturate(140%);
+  --pill-on: linear-gradient(180deg, #FFFFFF, #FFFDF8);
+  --pill-on-brd: rgba(16, 32, 62, .16);
+  --appbtn-bg: linear-gradient(135deg, rgba(200, 154, 82, .22), rgba(200, 154, 82, .05));
+}
+html[data-tone="pink"] {
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .60));
+  --glass-bg-2: linear-gradient(160deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .32));
+  --glass-row: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .62));
+  --glass-brd: rgba(122, 40, 78, .13);
+  --glass-brd-hover: rgba(122, 40, 78, .34);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .96);
+  --glass-shadow: 0 18px 38px -26px rgba(122, 40, 78, .30);
+  --glass-blur: blur(16px) saturate(140%);
+  --pill-on: linear-gradient(180deg, #FFFFFF, #FFF7FA);
+  --pill-on-brd: rgba(122, 40, 78, .18);
+  --appbtn-bg: linear-gradient(135deg, rgba(168, 69, 106, .18), rgba(168, 69, 106, .04));
+}
+
+/* ---------- 하단 여백: 떠 있는 💬 상담 버튼이 맨 아래 내용을 가리지 않게 ---------- */
+body { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+.toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+.otalk-fab { transition: opacity .2s var(--ease), transform .25s var(--ease); }
+.otalk-fab.is-dodging { opacity: 0; pointer-events: none; }
+
+/* ---------- 헤더: 유리 알약(브랜드 · 언어 · 4색 구슬 · 메뉴) ---------- */
+:root, html[data-tone="deep"] { --head-bg: rgba(7, 16, 33, .90); }
+html[data-tone="dark"]  { --head-bg: rgba(4, 6, 11, .92); }
+html[data-tone="light"] { --head-bg: rgba(247, 242, 232, .94); }
+html[data-tone="pink"]  { --head-bg: rgba(251, 239, 243, .94); }
+.site-head { border-bottom: 1px solid var(--glass-brd); }
+.langsel select,
+.cc-lang select,
+.tone,
+.pnav {
+  background: var(--glass-bg);
+  border-color: var(--glass-brd);
+  box-shadow: var(--glass-hi);
+}
+.langsel select,
+.cc-lang select { color: var(--text); font-weight: 700; }
+.pnav {
+  border: 1px solid var(--glass-brd);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+.pnav a { color: var(--muted); }
+.pnav a:hover { color: var(--text); }
+.pnav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--pill-on);
+  border-color: var(--pill-on-brd);
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, .45), var(--glass-hi);
+}
+.pnav .appbtn {
+  border: 1px solid var(--pill-on-brd);
+  background: var(--appbtn-bg);
+  color: var(--gold);
+}
+.pnav .appbtn:hover { border-color: var(--gold); background: var(--appbtn-bg); }
+
+@media (max-width: 899px) {
+  .head-in {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand . lang tone" "nav nav nav nav";
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 7px;
+    min-height: 0;
+    padding-block: 8px 9px;
+  }
+  .brand { grid-area: brand; margin-right: 0; gap: 7px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-text b { font-size: 14.5px; letter-spacing: .1em; }
+  .brand-text i { font-size: 7.5px; letter-spacing: .24em; margin-top: 3px; }
+  .langsel, .cc-lang { grid-area: lang; }
+  .tone { grid-area: tone; gap: 3px; padding: 4px 5px; }
+  .tone button { width: 19px; height: 19px; }
+  .langsel select, .cc-lang select { height: 32px; max-width: 90px; padding: 0 22px 0 10px; font-size: 11px; }
+  .langsel::after, .cc-lang::after { inset-inline-end: 8px; }
+  .pnav {
+    grid-area: nav;
+    flex: none;
+    width: 100%;
+    justify-content: center;
+    gap: 1px;
+    padding: 3px;
+    border-radius: 18px;
+  }
+  .pnav a { padding: 6px 9px; font-size: 11.5px; }
+  .pnav .appbtn { min-height: 28px; padding: 3px 9px; font-size: 10.8px; }
+  .page-artist .pnav a { padding: 6px 7px; font-size: 10.8px; }
+  .page-artist .pnav .appbtn { padding: 3px 8px; font-size: 10.3px; }
+}
+
+/* ---------- 컬러풀 그라데이션 정사각형 채널 아이콘 ---------- */
+.ch-ico,
+.tile-ico,
+.ch-circle .c {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: linear-gradient(140deg, #6B7C8E, #3C4A58);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .42);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.tile-ico { border-radius: 14px; }
+
+/* YouTube · Instagram · TikTok · Facebook · X · Email · Hub · 상담 */
+.ch-card[data-ch="youtube"] .ch-ico,   .handle-row[data-ch="youtube"] .ch-ico,   .ch-circle[data-ch="youtube"] .c   { background: linear-gradient(140deg, #FF6A5C 0%, #EE1D23 55%, #B80C14 100%); }
+.ch-card[data-ch="instagram"] .ch-ico, .handle-row[data-ch="instagram"] .ch-ico, .ch-circle[data-ch="instagram"] .c { background: linear-gradient(140deg, #F9A03F 0%, #DD2A7B 52%, #8134AF 100%); }
+.ch-card[data-ch="tiktok"] .ch-ico,    .handle-row[data-ch="tiktok"] .ch-ico,    .ch-circle[data-ch="tiktok"] .c    { background: linear-gradient(140deg, #25F4EE 0%, #16181F 48%, #FE2C55 100%); }
+.ch-card[data-ch="facebook"] .ch-ico,  .handle-row[data-ch="facebook"] .ch-ico,  .ch-circle[data-ch="facebook"] .c  { background: linear-gradient(140deg, #5FA8FF 0%, #1877F2 55%, #0B4FBF 100%); }
+.ch-card[data-ch="x"] .ch-ico,         .handle-row[data-ch="x"] .ch-ico,         .ch-circle[data-ch="x"] .c         { background: linear-gradient(140deg, #434A57 0%, #0B0D12 100%); }
+.ch-card[data-ch="email"] .ch-ico,     .handle-row[data-ch="email"] .ch-ico,     .ch-circle[data-ch="email"] .c     { background: linear-gradient(140deg, #34D399 0%, #0E9E4A 58%, #0A7A3B 100%); }
+.ch-card[data-ch="hub"] .ch-ico,       .handle-row[data-ch="hub"] .ch-ico,       .ch-circle[data-ch="hub"] .c,
+.tile .tile-ico                                                                                                         { background: linear-gradient(140deg, #3FD3F0 0%, #2C6BF2 55%, #8B4DF6 100%); }
+.ch-card[data-ch="inquiry"] .ch-ico,   .handle-row[data-ch="inquiry"] .ch-ico,   .ch-circle[data-ch="inquiry"] .c,
+[data-otalk] .tile-ico                                                                                                  { background: linear-gradient(140deg, #9B8CFF 0%, #5B47D6 100%); }
+
+/* ---------- 유리 카드(글라스모피즘) 공통 ---------- */
+.ch-card,
+.tile,
+.world-card,
+.handle-row,
+.cc-panel,
+.cc-svc,
+.cc-mini a,
+.cc-mini button,
+.cc-song {
+  background: var(--glass-row);
+  border-color: var(--glass-brd);
+  box-shadow: var(--glass-shadow), var(--glass-hi);
+}
+.ch-card:hover,
+.tile:hover,
+.world-card:hover,
+.handle-row:hover,
+.cc-mini a:hover,
+.cc-mini button:hover { border-color: var(--glass-brd-hover); }
+
+/* 크리스탈 완전체 링크허브처럼: 유리 패널 안에 줄 카드가 겹겹이 */
+.page-hub .ch-grid,
+.handles,
+.cc-links.ch-grid {
+  padding: 8px;
+  border-radius: 26px;
+  border: 1px solid var(--glass-brd);
+  background: var(--glass-bg-2);
+  box-shadow: var(--glass-shadow), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  gap: 8px;
+}
+.page-hub .ch-grid > li { display: flex; }
+.page-hub .ch-grid > li > .ch-card { flex: 1; min-width: 0; }
+.page-hub .ch-grid .ch-card,
+.cc-links .ch-card,
+.handles .handle-row {
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .5), var(--glass-hi);
+}
+.handles .handle-row { border-radius: 17px; }
+
+/* ---------- 링크 카드 · 핸들 행 타이포/여백(쫀쫀하게) ---------- */
+.ch-txt em {
+  font-size: clamp(11.5px, 3.4vw, 12.8px);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+  line-height: 1.4;
+}
+.ch-txt small { line-height: 1.45; }
+
+@media (max-width: 979px) {
+  .ch-card { padding: 12px 13px; gap: 12px; border-radius: 19px; }
+  .ch-ico { width: 48px; height: 48px; border-radius: 15px; }
+  .ch-ico svg { width: 23px; height: 23px; }
+  .ch-txt strong { font-size: 19.5px; }
+  .ch-arrow svg { width: 17px; height: 17px; }
+}
+
+.handle-row { padding: 9px 8px 9px 10px; gap: 6px; }
+.handle-row .ch-ico { width: 44px; height: 44px; border-radius: 14px; }
+.handle-row .ch-ico svg { width: 21px; height: 21px; }
+.hr-link { gap: 8px; padding: 2px 0; }
+.hr-txt { gap: 2px; }
+.hr-txt strong { font-size: 13.5px; line-height: 1.3; }
+.hr-txt em {
+  font-size: clamp(11.2px, 3.3vw, 12.8px);
+  letter-spacing: .01em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+.hr-go svg { width: 13px; height: 13px; }
+.copy-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  background: var(--chip);
+  font-size: 11px;
+  transition: border-color .25s, color .25s, background .25s;
+}
+.copy-btn:hover { background: var(--glass-bg); }
+
+/* ---------- 타일 · 홈 원형 채널 ---------- */
+.tile { padding: 15px 16px; gap: 13px; border-radius: 22px; }
+.tile-ico { width: 44px; height: 44px; }
+.tile-ico svg { width: 21px; height: 21px; }
+.tile-txt strong { font-size: 19px; }
+.tile-txt span { font-size: 12px; }
+
+@media (max-width: 520px) {
+  .ch-circle-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .ch-circle { width: 100%; gap: 6px; }
+  .ch-circle .c { width: clamp(40px, 13vw, 50px); height: clamp(40px, 13vw, 50px); }
+  .ch-circle .c svg { width: clamp(18px, 5.6vw, 21px); height: clamp(18px, 5.6vw, 21px); }
+  .ch-circle span { font-size: 9.5px; letter-spacing: 0; }
+}
+
+/* ---------- 쫀쫀한 섹션 여백 ---------- */
+.section { padding: clamp(38px, 6vw, 72px) 0; }
+.sec-head { margin-bottom: clamp(18px, 3vw, 30px); }
+.page-hub .hub-hero { padding: clamp(28px, 5vw, 66px) 0 clamp(20px, 3.6vw, 42px); }
+.card-actions { gap: 10px; }
+.page-card .card-stage { padding: clamp(24px, 4.4vw, 52px) 0 6px; gap: 18px; }
+
+/* ---------- 아주 좁은 폰(≤359px) 보정 ---------- */
+@media (max-width: 359px) {
+  .hr-link { gap: 7px; }
+  .handle-row { padding: 8px 7px 8px 9px; }
+  .handle-row .ch-ico { width: 40px; height: 40px; border-radius: 13px; }
+  .hr-go svg { width: 12px; height: 12px; }
+  .hr-txt em { font-size: 10.8px; }
+  .copy-btn { padding: 0 9px; font-size: 10.5px; }
+  .brand-text b { font-size: 13.5px; }
+  .langsel select, .cc-lang select { max-width: 82px; }
+  .tone button { width: 18px; height: 18px; }
+}

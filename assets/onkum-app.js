@@ -57,6 +57,41 @@
     document.body.appendChild(a);
   }
 
+  /* ---------- 💬 떠 있는 버튼이 버튼(.btn · [복사])을 가리지 않게 ----------
+     스크롤이 멈춘 뒤, 떠 있는 버튼 자리(오른쪽 아래)에 버튼이 걸리면
+     상담 버튼을 잠시 투명하게 숨겨 그 버튼을 누를 수 있게 한다.
+     스크롤을 다시 움직이면 바로 돌아온다. */
+  function initFabDodge() {
+    var fab = document.querySelector('.otalk-fab');
+    if (!fab) return;
+    var timer = null;
+    var SEL = '.copy-btn, .btn';
+    function check() {
+      timer = null;
+      var f = fab.getBoundingClientRect();
+      if (!f.width || !f.height) return;
+      var els = document.querySelectorAll(SEL);
+      var hit = false;
+      for (var i = 0; i < els.length; i++) {
+        var r = els[i].getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.bottom <= 0 || r.top >= window.innerHeight) continue;
+        var ix = Math.min(f.right, r.right) - Math.max(f.left, r.left);
+        var iy = Math.min(f.bottom, r.bottom) - Math.max(f.top, r.top);
+        if (ix > 2 && iy > 2) { hit = true; break; }
+      }
+      fab.classList.toggle('is-dodging', hit);
+    }
+    function onMove() {
+      fab.classList.remove('is-dodging');
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(check, 160);
+    }
+    window.addEventListener('scroll', onMove, { passive: true });
+    window.addEventListener('resize', onMove);
+    setTimeout(check, 600);
+  }
+
   /* ---------- 📱 PWA [앱으로 깔기] ---------- */
   var deferredPrompt = null;
   var installed = false;
@@ -160,6 +195,7 @@
   function init() {
     buildFab();
     syncTalk();
+    initFabDodge();
     syncInstallUi();
     buildModal();
     paintModal();

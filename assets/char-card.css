@@ -23,7 +23,7 @@ html[lang="th"] { --font-serif: "Cormorant Garamond", "Noto Sans Thai", "Noto Se
   .cc-links.ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cc-links .ch-card { min-height: 186px; }
 }
-.cc-links .ch-txt strong { font-size: 21px; }
+.cc-links .ch-txt strong { font-size: 19.5px; }
 @media (min-width: 980px) { .cc-links .ch-txt strong { font-size: 23px; } }
 
 /* ---------- HEADER TOOLS ---------- */
@@ -38,10 +38,11 @@ html[lang="th"] { --font-serif: "Cormorant Garamond", "Noto Sans Thai", "Noto Se
   max-width: 132px;
   padding: 0 30px 0 12px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid var(--glass-brd, var(--line));
+  background: var(--glass-bg, var(--surface));
+  box-shadow: var(--glass-hi, none);
   color: var(--text);
-  font: 600 12px/1 var(--font-sans);
+  font: 700 12px/1 var(--font-sans);
   letter-spacing: .02em;
   cursor: pointer;
   text-overflow: ellipsis;
@@ -134,10 +135,11 @@ html[data-tone="light"] .cc-lang option { background: #FFFFFF; color: #12203C; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  padding: 12px 13px;
+  border-radius: 17px;
+  border: 1px solid var(--glass-brd, var(--line));
+  background: var(--glass-row, var(--surface));
+  box-shadow: var(--glass-shadow, var(--shadow-soft)), var(--glass-hi, none);
   color: var(--text);
   font: inherit;
   text-align: start;
@@ -271,8 +273,10 @@ html[dir="rtl"] .idcard-line { background: linear-gradient(-90deg, var(--accent)
 .idcard-contact a {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12.5px; color: rgba(245, 239, 226, .92);
-  text-decoration: none; word-break: break-all;
+  text-decoration: none; word-break: normal;
+  white-space: nowrap;
 }
+.idcard-contact a span { white-space: nowrap; }
 .idcard-contact a:hover { color: var(--accent-2); }
 .idcard-contact svg { width: 15px; height: 15px; flex: none; color: var(--accent); }
 .idcard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -295,11 +299,11 @@ html[dir="rtl"] .idcard-line { background: linear-gradient(-90deg, var(--accent)
 @media (min-width: 860px) { .cc-about-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; } }
 .cc-panel {
   position: relative;
-  padding: clamp(20px, 3vw, 30px);
+  padding: clamp(18px, 3vw, 28px);
   border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  background: var(--glass-row, var(--surface));
+  border: 1px solid var(--glass-brd, var(--line));
+  box-shadow: var(--glass-shadow, var(--shadow-soft)), var(--glass-hi, none);
 }
 .cc-panel .mark { display: block; color: var(--accent); font-family: var(--font-serif); font-size: 34px; line-height: 1; margin-bottom: 8px; }
 .cc-panel h2 {
@@ -314,10 +318,11 @@ html[dir="rtl"] .idcard-line { background: linear-gradient(-90deg, var(--accent)
 .cc-songs .lbl { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
 .cc-song {
   display: flex; align-items: center; gap: 14px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  padding: 13px 15px;
+  border-radius: 17px;
+  background: var(--glass-row, var(--surface-2));
+  border: 1px solid var(--glass-brd, var(--line));
+  box-shadow: var(--glass-hi, none);
 }
 .cc-song .disc {
   width: 42px; height: 42px; flex: none; border-radius: 50%;
@@ -334,11 +339,11 @@ html[dir="rtl"] .idcard-line { background: linear-gradient(-90deg, var(--accent)
 .cc-links .ch-card[data-ch="hub"]      { --ch-color: #F0CF8E; }
 .cc-links .ch-card[data-ch="x"]        { --ch-color: #B9C2D6; }
 .cc-links .ch-card[data-ch="inquiry"]  { --ch-color: #5FD6C5; border-color: rgba(var(--accent-rgb), .42); background: linear-gradient(150deg, rgba(var(--accent-rgb), .12), var(--surface) 70%); cursor: pointer; text-align: start; font: inherit; }
-.cc-links .ch-card[data-ch="inquiry"] .ch-ico { color: var(--accent); }
+.cc-links .ch-card[data-ch="inquiry"] .ch-ico { color: #fff; }
 html[data-tone="light"] .cc-links .ch-card[data-ch="hub"] { --ch-color: #9A6C22; }
 html[data-tone="light"] .cc-links .ch-card[data-ch="x"]   { --ch-color: #2B3A55; }
 html[data-tone="light"] .cc-links .ch-card[data-ch="inquiry"] { --ch-color: #0C7A70; }
-.cc-links .ch-txt em { color: var(--gold); word-break: break-word; }
+.cc-links .ch-txt em { color: var(--gold); word-break: normal; }
 
 /* ---------- SERVICES ---------- */
 .cc-svc-grid { display: grid; gap: 12px; }
@@ -346,11 +351,11 @@ html[data-tone="light"] .cc-links .ch-card[data-ch="inquiry"] { --ch-color: #0C7
 .cc-svc {
   position: relative;
   display: flex; flex-direction: column; gap: 8px;
-  padding: 22px 20px 20px;
+  padding: 20px 18px 18px;
   border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  background: var(--glass-row, var(--surface));
+  border: 1px solid var(--glass-brd, var(--line));
+  box-shadow: var(--glass-shadow, var(--shadow-soft)), var(--glass-hi, none);
   overflow: hidden;
 }
 .cc-svc::before {
@@ -495,9 +500,9 @@ html[data-tone="pink"] .cc-links .ch-card[data-ch="email"]   { --ch-color: #8A33
 
 /* ---------- 모바일 상단 2줄 유지 (390px) ---------- */
 @media (max-width: 899px) {
-  .cc-lang select { max-width: 94px; height: 32px; padding: 0 22px 0 10px; font-size: 11px; }
+  .cc-lang select { max-width: 90px; height: 32px; padding: 0 22px 0 10px; font-size: 11px; }
   .cc-lang::after { inset-inline-end: 8px; }
   .page-artist .pnav { gap: 1px; }
-  .page-artist .pnav a { padding: 6px 8px; font-size: 11px; }
-  .page-artist .pnav .appbtn { min-height: 28px; padding: 3px 9px; font-size: 11px; }
+  .page-artist .pnav a { padding: 6px 7px; font-size: 10.8px; }
+  .page-artist .pnav .appbtn { min-height: 28px; padding: 3px 8px; font-size: 10.3px; }
 }
