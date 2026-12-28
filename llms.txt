@@ -1,23 +1,25 @@
 # ONKKUM SPACE (온꿈 스페이스)
 
-> A story-music entertainment world from Gangmaeul: LUNA the bunny vocalist, KROMI the dentist-turned-vocal-coach, and their animal friends.
+> A story-music entertainment world from Gangmaeul: LUNA the bunny vocalist, KROMI the dentist-turned-vocal-coach, and their animal friends. Official site in 15 languages · 4 color themes · installable as a PWA app.
 
 - Home (mini homepage): https://onkumspace.github.io/
 - Link hub (all official channels): https://onkumspace.github.io/hub/
 - Digital card (contact / QR): https://onkumspace.github.io/card/
-- LUNA artist card (15 languages): https://onkumspace.github.io/luna/
-- KROMI artist card (15 languages): https://onkumspace.github.io/kromi/
+- LUNA artist card (15 languages · 5s motion logo): https://onkumspace.github.io/luna/
+- KROMI artist card (15 languages · 5s motion logo): https://onkumspace.github.io/kromi/
+- 1:1 chat (Evolve Talk · 15-language live translation): https://shortsevolve.com/_wip_v2/live/?client=onkkum&lang=ko
 - Contact email: onkkumspace@gmail.com
-- Artist Desk (greeting videos, collaborations, IP licensing): greeting video message KRW 39,000 · corporate New Year / collaboration short KRW 300,000 · IP licensing by quote — via the Artist Desk chat on the artist cards or email.
+- Services: greeting video message KRW 39,000 · corporate New Year / collaboration short KRW 300,000 · IP licensing & brand collaboration by quote — via the 1:1 chat or email.
 
 ## Characters
 - LUNA (루나) — 19-year-old bunny vocalist. Songs: Show Me, Baby / Dangerous, But It's You / Blue Into Gold.
 - KROMI (크로미) — dentist who crossed a dream portal into Gangmaeul and became a vocal coach. Songs: After Blue Hour / Take the Light.
 - GANGMAEUL (강마을) — a utopia where seeds of dreams grow when watered with positivity; home of the animal friends.
 
-## Official channels
+## Official channels (6)
 - YouTube: https://www.youtube.com/@onkumspace
 - Instagram: https://www.instagram.com/___onkkum_space/
 - TikTok: https://www.tiktok.com/@onkkumspace
 - Facebook: https://www.facebook.com/onkumspace
-- Threads: https://www.threads.com/@onkumspace
+- X: https://x.com/onkumspace
+- Email: mailto:onkkumspace@gmail.com

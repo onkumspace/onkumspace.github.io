@@ -1,122 +1,71 @@
 /* ============================================================
-   ONKKUM SPACE — shared behaviour
-   tone (light / deep / dark) · language (ko / en / ja)
+   ONKKUM SPACE — shared behaviour (2026-12-28 · 15 languages)
+   tone (light / deep / dark / pink · 4색 원형 구슬)
+   language (15 languages · ?lang= · #langSel · browser auto) · RTL
    copy · share · qr dialog · reveal motion
    ============================================================ */
 (function () {
   'use strict';
 
-  var SITE = 'https://onkumspace.github.io';
-  var PAGE = {
-    home: SITE + '/',
-    hub: SITE + '/hub/',
-    card: SITE + '/card/'
-  };
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
+  var RTL = { ar: 1 };
+  var TONES = ['light', 'deep', 'dark', 'pink'];
+  var LANG_KEY = 'onkum-lang';
+  var TONE_KEY = 'onkum-tone';
 
-  var COMMON = {
-    ko: {
-      'nav.label': '페이지 이동',
-      'nav.home': '홈',
-      'nav.hub': '링크 허브',
-      'nav.card': '전자명함',
-      'brand.name': '온꿈 스페이스',
-      'lang.label': '언어 선택',
-      'tone.label': '색감 톤 선택',
-      'tone.light': '라이트 톤',
-      'tone.deep': '딥 톤',
-      'tone.dark': '다크 톤',
-      'ch.youtube.desc': '뮤직비디오 · 쇼츠 · 스토리',
-      'ch.instagram.desc': '공식 사진 · 비하인드',
-      'ch.tiktok.desc': '댄스 챌린지 · 프리스타일',
-      'ch.facebook.desc': '소식 · 릴스',
-      'ch.threads.desc': '한 줄 이야기 · 소통',
-      'share': '공유',
-      'share.copied': '링크를 복사했어요',
-      'copy': '복사',
-      'copy.aria': '핸들 복사',
-      'copied': '복사 완료',
-      'foot.note': '공식 링크 허브 · 전자명함 · 공식 미니 홈페이지',
-      'foot.rights': '© 2026 ONKKUM SPACE'
-    },
-    en: {
-      'nav.label': 'Pages',
-      'nav.home': 'Home',
-      'nav.hub': 'Link Hub',
-      'nav.card': 'Digital Card',
-      'brand.name': 'Onkkum Space',
-      'lang.label': 'Language',
-      'tone.label': 'Colour tone',
-      'tone.light': 'Light',
-      'tone.deep': 'Deep',
-      'tone.dark': 'Dark',
-      'ch.youtube.desc': 'Music videos · Shorts · Stories',
-      'ch.instagram.desc': 'Official photos · Behind the scenes',
-      'ch.tiktok.desc': 'Dance challenges · Freestyle',
-      'ch.facebook.desc': 'News · Reels',
-      'ch.threads.desc': 'Short notes · Conversation',
-      'share': 'Share',
-      'share.copied': 'Link copied',
-      'copy': 'Copy',
-      'copy.aria': 'Copy handle',
-      'copied': 'Copied',
-      'foot.note': 'Official Link Hub · Digital Card · Mini Homepage',
-      'foot.rights': '© 2026 ONKKUM SPACE'
-    },
-    ja: {
-      'nav.label': 'ページ',
-      'nav.home': 'ホーム',
-      'nav.hub': 'リンクハブ',
-      'nav.card': 'デジタル名刺',
-      'brand.name': 'オンクム・スペース',
-      'lang.label': '言語',
-      'tone.label': 'カラートーン',
-      'tone.light': 'ライト',
-      'tone.deep': 'ディープ',
-      'tone.dark': 'ダーク',
-      'ch.youtube.desc': 'ミュージックビデオ・ショート・ストーリー',
-      'ch.instagram.desc': '公式写真・舞台裏',
-      'ch.tiktok.desc': 'ダンスチャレンジ・フリースタイル',
-      'ch.facebook.desc': 'ニュース・リール',
-      'ch.threads.desc': 'ひとこと・会話',
-      'share': 'シェア',
-      'share.copied': 'リンクをコピーしました',
-      'copy': 'コピー',
-      'copy.aria': 'ハンドルをコピー',
-      'copied': 'コピー完了',
-      'foot.note': '公式リンクハブ・デジタル名刺・公式ミニホームページ',
-      'foot.rights': '© 2026 ONKKUM SPACE'
-    }
-  };
+  var UI15 = window.ONKUM_UI_15 || {};
+  var PAGE_ALL = window.ONKUM_PAGE_15 || {};
+  var bodyClass = (document.body && document.body.className) || '';
+  var pageKey = bodyClass.indexOf('page-hub') > -1 ? 'hub' : (bodyClass.indexOf('page-card') > -1 ? 'card' : 'home');
+  var PAGE = PAGE_ALL[pageKey] || window.ONKUM_I18N || {};
 
-  var LANGS = ['ko', 'en', 'ja'];
-  var TONES = ['light', 'deep', 'dark'];
-  var pageDict = window.ONKUM_I18N || {};
+  function isValid(l) { return typeof l === 'string' && LANGS.indexOf(l) >= 0; }
 
   function store(key, val) {
-    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; }
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  function detectLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q) q = q.toLowerCase().slice(0, 2);
+    if (isValid(q)) return q;
+    var saved = store(LANG_KEY);
+    if (isValid(saved)) return saved;
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
+    var base = String(nav).toLowerCase().split('-')[0];
+    if (base === 'in') base = 'id';
+    if (base === 'iw') base = 'ar';
+    if (isValid(base)) return base;
+    return 'ko';
   }
 
   function t(key) {
     var lang = document.documentElement.getAttribute('data-lang') || 'ko';
-    var d = pageDict[lang];
-    if (d && Object.prototype.hasOwnProperty.call(d, key)) return d[key];
-    if (COMMON[lang] && Object.prototype.hasOwnProperty.call(COMMON[lang], key)) return COMMON[lang][key];
-    if (COMMON.ko && Object.prototype.hasOwnProperty.call(COMMON.ko, key)) return COMMON.ko[key];
+    var pd = PAGE[lang];
+    if (pd && Object.prototype.hasOwnProperty.call(pd, key)) return pd[key];
+    var u = UI15[lang];
+    if (u && Object.prototype.hasOwnProperty.call(u, key)) return u[key];
+    var pk = PAGE.ko;
+    if (pk && Object.prototype.hasOwnProperty.call(pk, key)) return pk[key];
+    if (UI15.ko && Object.prototype.hasOwnProperty.call(UI15.ko, key)) return UI15.ko[key];
     return key;
   }
 
   function applyLang(lang) {
-    if (LANGS.indexOf(lang) < 0) lang = 'ko';
+    if (!isValid(lang)) lang = 'ko';
     var root = document.documentElement;
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
-    store('onkum-lang', lang);
+    root.setAttribute('dir', RTL[lang] ? 'rtl' : 'ltr');
+    store(LANG_KEY, lang);
 
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      var key = el.getAttribute('data-i18n');
-      var val = t(key);
+      var val = t(el.getAttribute('data-i18n'));
       if (val !== null && val !== undefined) el.textContent = val;
     }
     var arias = document.querySelectorAll('[data-i18n-aria]');
@@ -129,24 +78,32 @@
     }
     var title = t('meta.title');
     if (title && title !== 'meta.title') document.title = title;
+    var desc = t('meta.desc');
+    if (desc && desc !== 'meta.desc') {
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', desc);
+    }
 
+    var sel = document.getElementById('langSel');
+    if (sel && sel.value !== lang) sel.value = lang;
     var btns = document.querySelectorAll('[data-set-lang]');
     for (var b = 0; b < btns.length; b++) {
       btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-set-lang') === lang ? 'true' : 'false');
     }
+    try { document.dispatchEvent(new CustomEvent('onkum:lang', { detail: { lang: lang } })); } catch (e) {}
   }
 
   function applyTone(tone) {
     if (TONES.indexOf(tone) < 0) tone = 'deep';
     var root = document.documentElement;
     root.setAttribute('data-tone', tone);
-    store('onkum-tone', tone);
+    store(TONE_KEY, tone);
     var btns = document.querySelectorAll('[data-set-tone]');
     for (var b = 0; b < btns.length; b++) {
       btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-set-tone') === tone ? 'true' : 'false');
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', tone === 'light' ? '#F7F2E8' : (tone === 'deep' ? '#071021' : '#04060B'));
+    if (meta) meta.setAttribute('content', tone === 'light' ? '#F7F2E8' : (tone === 'pink' ? '#FBEFF3' : (tone === 'dark' ? '#04060B' : '#071021')));
   }
 
   var toastTimer = null;
@@ -188,9 +145,13 @@
   }
 
   function init() {
-    var savedLang = store('onkum-lang');
-    var savedTone = store('onkum-tone');
-    applyLang(savedLang || document.documentElement.getAttribute('data-lang') || 'ko');
+    var sel = document.getElementById('langSel');
+    if (sel) {
+      sel.addEventListener('change', function () { applyLang(sel.value); });
+    }
+    var savedLang = store(LANG_KEY);
+    var savedTone = store(TONE_KEY);
+    applyLang(savedLang || detectLang());
     applyTone(savedTone || document.documentElement.getAttribute('data-tone') || 'deep');
 
     document.addEventListener('click', function (ev) {
@@ -207,7 +168,7 @@
       } else if (el.hasAttribute('data-share')) {
         var url = el.getAttribute('data-share') || location.href;
         if (navigator.share) {
-          navigator.share({ title: t('brand.name') + ' · ONKKUM SPACE', url: url }).catch(function () {});
+          navigator.share({ title: 'ONKKUM SPACE', url: url }).catch(function () {});
         } else {
           copyText(url).then(function () { toast(t('share.copied')); });
         }

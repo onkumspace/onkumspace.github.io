@@ -8,12 +8,14 @@
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'fr', 'hi', 'de', 'ar', 'pt', 'it', 'th', 'id', 'vi', 'nl'];
   var RTL = { ar: 1 };
-  var LANG_KEY = 'onkum-char-lang';
-  var TONE_KEY = 'onkum-char-tone';
+  var TONES = ['light', 'deep', 'dark', 'pink'];
+  var LANG_KEY = 'onkum-lang';
+  var TONE_KEY = 'onkum-tone';
 
   var root = document.documentElement;
   var charKey = root.getAttribute('data-char') || 'luna';
   var ALL = window.ONKUM_I18N_15 || {};
+  var UI15 = window.ONKUM_UI_15 || {};
 
   function isValid(l) { return typeof l === 'string' && LANGS.indexOf(l) >= 0; }
 
@@ -41,9 +43,11 @@
   function dictFor(lang) {
     var pack = ALL[lang] || ALL.en || {};
     var out = {};
+    var u = UI15[lang] || UI15.en || {};
     var ui = pack.ui || {};
     var ch = pack[charKey] || {};
     var k;
+    for (k in u) if (Object.prototype.hasOwnProperty.call(u, k)) out[k] = u[k];
     for (k in ui) if (Object.prototype.hasOwnProperty.call(ui, k)) out[k] = ui[k];
     for (k in ch) if (Object.prototype.hasOwnProperty.call(ch, k)) { out[k] = ch[k]; out[charKey + '.' + k] = ch[k]; }
     return out;
@@ -99,15 +103,17 @@
     } catch (e) {}
   }
 
-  /* ---------- theme ---------- */
+  /* ---------- theme (4색 원형 구슬: light · deep · dark · pink) ---------- */
   function applyTone(tone) {
-    if (tone !== 'light' && tone !== 'deep') tone = 'deep';
+    if (TONES.indexOf(tone) < 0) tone = 'deep';
     root.setAttribute('data-tone', tone);
     store(TONE_KEY, tone);
-    var btn = document.getElementById('themeBtn');
-    if (btn) btn.setAttribute('aria-pressed', tone === 'light' ? 'true' : 'false');
+    var btns = document.querySelectorAll('[data-set-tone]');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-set-tone') === tone ? 'true' : 'false');
+    }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', tone === 'light' ? '#F7F2E8' : '#071021');
+    if (meta) meta.setAttribute('content', tone === 'light' ? '#F7F2E8' : (tone === 'pink' ? '#FBEFF3' : (tone === 'dark' ? '#04060B' : '#071021')));
   }
 
   /* ---------- toast ---------- */
@@ -156,20 +162,16 @@
     if (sel) {
       sel.addEventListener('change', function () { applyLang(sel.value); });
     }
-    var btn = document.getElementById('themeBtn');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        applyTone(root.getAttribute('data-tone') === 'light' ? 'deep' : 'light');
-      });
-    }
     applyLang(detectLang());
     applyTone(store(TONE_KEY) || root.getAttribute('data-tone') || 'deep');
 
     document.addEventListener('click', function (ev) {
       var t = ev.target;
-      var el = t && t.closest ? t.closest('[data-copy],[data-open-qr],[data-close-qr],[data-open-chat],[data-open-motion],[data-close-motion]') : null;
+      var el = t && t.closest ? t.closest('[data-copy],[data-set-tone],[data-open-qr],[data-close-qr],[data-open-motion],[data-close-motion]') : null;
       if (!el) return;
-      if (el.hasAttribute('data-copy')) {
+      if (el.hasAttribute('data-set-tone')) {
+        applyTone(el.getAttribute('data-set-tone'));
+      } else if (el.hasAttribute('data-copy')) {
         var val = el.getAttribute('data-copy');
         copyText(val).then(function () { toast(currentDict()['toast.copied'] || 'Copied'); });
       } else if (el.hasAttribute('data-open-qr')) {
@@ -178,9 +180,6 @@
       } else if (el.hasAttribute('data-close-qr')) {
         var dlg2 = document.getElementById('qrDlg');
         if (dlg2 && dlg2.open) dlg2.close();
-      } else if (el.hasAttribute('data-open-chat')) {
-        var topic = parseInt(el.getAttribute('data-open-chat'), 10);
-        if (window.OkkumChat && window.OkkumChat.open) window.OkkumChat.open(isNaN(topic) ? null : topic);
       } else if (el.hasAttribute('data-open-motion')) {
         var mdlg = document.getElementById('motionDlg');
         if (mdlg && mdlg.showModal) {

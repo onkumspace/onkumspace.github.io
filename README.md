@@ -21,8 +21,10 @@
 ## 디자인
 
 - **컨셉**: Midnight Aurora — 깊은 남색 밤하늘 · 오로라 청록 · 별빛 골드 · 따뜻한 아이보리
-- **3단계 톤**: `light`(아이보리) / `deep`(미드나잇 네이비, 기본) / `dark`(옵시디언) — 상단 우측 도트로 전환, `localStorage` 유지
-- **3개 언어**: KO / EN / JA — 상단 언어 칩으로 즉시 전환(`data-i18n`), `<html lang>`·`<title>` 동기화
+- **4색 원형 구슬 톤**: `light`(아이보리) / `deep`(미드나잇 네이비, 기본) / `dark`(옵시디언) / `pink`(연한 핑크) — 상단 4색 구슬로 전환, `localStorage` 유지
+- **15개국어**: ko·en·ja·zh·es·fr·hi·de·ar·pt·it·th·id·vi·nl — 상단 언어 선택(`#langSel`)과 `?lang=` 으로 즉시 전환, RTL(ar) 지원
+- **PWA**: `manifest.webmanifest` + `sw.js` + 상단 `[📱 앱으로 깔기]` — 폰 바탕화면에 온꿈 스페이스 앱으로 설치
+- **에볼브 톡 1:1 상담**: `https://shortsevolve.com/_wip_v2/live/?client=onkkum&lang=…` — 15개국어 실시간 통번역 · AI 응대 · 사장님 직접 답장(떠 있는 💬 버튼 · 타일)
 - **타이포**: Cormorant Garamond + Noto Serif KR/JP(디스플레이) · Manrope + Noto Sans KR/JP(본문)
 - **모션**: 스크롤 리빌·엠블럼 숨쉬기·별 반짝임·카드 포일 스윕, `prefers-reduced-motion` 존중
 - **모바일 1순위**(390px): 채널 카드 세로 리스트·필름 가로 스냅 스크롤·44px 이상 터치 영역 / 1440px: 5열 채널 그리드·6열 필름 스트립·가로형 명함

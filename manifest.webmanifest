@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "온꿈 스페이스 | ONKKUM SPACE",
+  "short_name": "온꿈 스페이스",
+  "description": "강마을 버추얼 아티스트 스토리 뮤직 — 루나 · 크로미 · 강마을 공식 앱. 15개국어 · 4색 테마 · 1:1 상담.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#071021",
+  "background_color": "#071021",
+  "lang": "ko",
+  "dir": "ltr",
+  "icons": [
+    { "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "LUNA", "short_name": "LUNA", "url": "/luna/", "icons": [{ "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "KROMI", "short_name": "KROMI", "url": "/kromi/", "icons": [{ "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Link Hub", "short_name": "Hub", "url": "/hub/", "icons": [{ "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
