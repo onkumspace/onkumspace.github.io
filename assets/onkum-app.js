@@ -65,7 +65,7 @@
     var fab = document.querySelector('.otalk-fab');
     if (!fab) return;
     var timer = null;
-    var SEL = '.copy-btn, .btn, .collab-media';
+    var SEL = '.copy-btn, .btn, .collab-media, .mdl-filter, .mag-filter';
     function check() {
       timer = null;
       var f = fab.getBoundingClientRect();

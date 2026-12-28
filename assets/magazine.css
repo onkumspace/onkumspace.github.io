@@ -308,6 +308,15 @@ html[data-tone="pink"] .mag-badge { color: #FFF8EA; }
 .mag-hub p strong { color: var(--gold-soft); }
 html[data-tone="light"] .mag-hub p strong,
 html[data-tone="pink"] .mag-hub p strong { color: var(--gold); }
+.mag-hub p.mag-hub-link { margin-top: 9px; }
+.mag-hub-link a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.mag-hub-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .mag-cta { text-align: center; }
 .mag-cta .eyebrow { justify-content: center; }
