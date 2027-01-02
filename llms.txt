@@ -3,6 +3,7 @@
 > A story-music entertainment world from Gangmaeul: LUNA the bunny vocalist, KROMI the dentist-turned-vocal-coach, and their animal friends. Official site in 15 languages · 4 color themes · installable as a PWA app.
 
 - Home (mini homepage): https://onkumspace.github.io/
+- Gangmaeul avatar picker (free · https://onkumspace.github.io/#avatar): pick LUNA, KROMI or GANGMAEUL, choose one of 5 background glows (Starlight Gold · Aurora Mint · Sunset Rose · Midnight Blue · Moonlight Violet) and save your own 1024×1024 PNG avatar — 15 languages.
 - Link hub (all official channels): https://onkumspace.github.io/hub/
 - Digital card (contact / QR): https://onkumspace.github.io/card/
 - LUNA artist card (15 languages · 5s motion logo): https://onkumspace.github.io/luna/

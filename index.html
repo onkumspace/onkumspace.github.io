@@ -32,6 +32,7 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/onkum.css">
+<link rel="stylesheet" href="assets/avatar.css">
 <script src="assets/onkum-i18n-15.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://onkumspace.github.io/#org","name":"Onkkum Space","alternateName":["온꿈 스페이스","オンクム・スペース"],"url":"https://onkumspace.github.io/","logo":"https://onkumspace.github.io/assets/img/emblem.png","description":"A story-music entertainment world from Gangmaeul — LUNA the bunny vocalist, KROMI the vocal coach, and their animal friends.","email":"mailto:onkkumspace@gmail.com","sameAs":["https://www.youtube.com/@onkumspace","https://www.instagram.com/___onkkum_space/","https://www.tiktok.com/@onkkumspace","https://www.facebook.com/onkumspace","https://x.com/onkumspace"]}
@@ -183,6 +184,58 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVATAR · 내 강마을 아바타 고르기 (2027-01-02) -->
+  <section class="section av-sec" id="avatar">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow center">GANGMAEUL AVATAR</p>
+        <h2 class="sec-title" data-i18n="av.title">내 강마을 아바타 고르기</h2>
+        <p class="sec-sub" data-i18n="av.sub">마음에 드는 친구를 골라, 나만의 아바타로 저장하세요.</p>
+      </div>
+
+      <div class="av-widget reveal" id="avWidget">
+        <div class="av-pick" role="group" data-i18n-aria="av.pick" aria-label="캐릭터 고르기">
+          <button type="button" class="av-chip" data-av-char="luna" aria-pressed="true">
+            <span class="av-chip-face"><img src="assets/img/luna-portrait.webp" alt="" width="160" height="160" loading="lazy"></span>
+            <span class="av-chip-name" data-i18n="luna.name">루나</span>
+          </button>
+          <button type="button" class="av-chip" data-av-char="kromi" aria-pressed="false">
+            <span class="av-chip-face"><img src="assets/img/kromi-portrait.webp" alt="" width="160" height="160" loading="lazy"></span>
+            <span class="av-chip-name" data-i18n="chromie.name">크로미</span>
+          </button>
+          <button type="button" class="av-chip" data-av-char="gangmaeul" aria-pressed="false">
+            <span class="av-chip-face"><img src="assets/img/gangmaeul.webp" alt="" width="160" height="160" loading="lazy"></span>
+            <span class="av-chip-name" data-i18n="gangmaeul.name">강마을</span>
+          </button>
+        </div>
+
+        <p class="av-soon"><span data-i18n="av.soon">곧 합류 · 크로커 · 가매기 · 수수 · 카멜라</span></p>
+
+        <div class="av-preview" id="avPreview" data-av-bg="gold">
+          <div class="av-face"><img id="avFace" src="assets/img/luna-portrait.webp" alt="루나" width="800" height="800"></div>
+          <p class="av-name"><b id="avName">루나</b><span id="avLatin">LUNA</span></p>
+          <p class="av-role" id="avRole">토끼 보컬 · 19세</p>
+          <p class="av-quote" id="avQuote">꿈을 노래하면, 매일이 무대가 돼!</p>
+          <span class="av-mark" aria-hidden="true">ONKKUM SPACE</span>
+        </div>
+
+        <p class="av-bg-label" data-i18n="av.bgLabel">배경 빛깔 바꾸기</p>
+        <div class="av-bgs" role="group" data-i18n-aria="av.bg" aria-label="배경 빛깔">
+          <button type="button" class="av-bg" data-av-bg="gold" aria-pressed="true" data-i18n-aria="av.bg.gold" aria-label="별빛 골드"></button>
+          <button type="button" class="av-bg" data-av-bg="mint" aria-pressed="false" data-i18n-aria="av.bg.mint" aria-label="오로라 민트"></button>
+          <button type="button" class="av-bg" data-av-bg="rose" aria-pressed="false" data-i18n-aria="av.bg.rose" aria-label="노을 핑크"></button>
+          <button type="button" class="av-bg" data-av-bg="sky" aria-pressed="false" data-i18n-aria="av.bg.sky" aria-label="밤하늘 블루"></button>
+          <button type="button" class="av-bg" data-av-bg="violet" aria-pressed="false" data-i18n-aria="av.bg.violet" aria-label="달빛 바이올렛"></button>
+        </div>
+
+        <button type="button" class="btn btn-gold av-save" id="avSave">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.1 6.1 6.1 2.1-6.1 2.1L12 18.8l-2.1-6.1L3.8 10.6l6.1-2.1z"/><path d="M18.6 15.4l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg><span data-i18n="av.save">아바타 이미지 저장</span>
+        </button>
+        <a class="av-more" href="./magazine/story-01/" data-i18n="av.more">강마을 이야기 보기</a>
       </div>
     </div>
   </section>
@@ -385,6 +438,7 @@
 
 <script src="assets/onkum.js"></script>
 <script src="assets/onkum-app.js"></script>
+<script src="assets/avatar.js"></script>
 <script>
 /* COLLAB 01 · 6초 콜라보 샘플 소리 토글 (기본 음소거 자동 재생 · 15개국어 라벨) */
 (function () {

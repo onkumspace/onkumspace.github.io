@@ -7,7 +7,7 @@
 
 | 페이지 | 파일 | 주소(배포 시) | 내용 |
 |---|---|---|---|
-| 공식 미니 홈페이지 | `index.html` | `/` | 히어로 · 강마을 인용구 · 세계관(루나·크로미·강마을) · 대표 영상 6 · 공식 채널 5 · 링크 허브/전자명함 연결 |
+| 공식 미니 홈페이지 | `index.html` | `/` | 히어로 · 강마을 인용구 · 세계관(루나·크로미·강마을) · **내 강마을 아바타 고르기(`#avatar`)** · 대표 영상 6 · 공식 채널 5 · 링크 허브/전자명함 연결 |
 | 링크 허브 | `hub/index.html` | `/hub/` | 5채널 큰 버튼(YouTube·Instagram·TikTok·Facebook·Threads) · 대표 영상 3 · 더 알아보기 |
 | 전자명함 | `card/index.html` | `/card/` | 럭셔리 카드 비주얼 · 연락처 저장(`onkum-space.vcf`) · QR 코드(다이얼로그) · 공식 핸들 5(이동+복사) |
 | 미니 홈 별칭 | `home/index.html` | `/home/` | 루트(`/`)로 자동 이동 |
@@ -16,7 +16,7 @@
 | 매거진 · 스토리 1호 | `magazine/story-01/index.html` | `/magazine/story-01/` | 「치과의사 크로미와 강마을의 10년, 그리고 귀환」 가시놉시스 1호 — 핵심 전개 비공개 · 저작권 고지 · 판권 문의 |
 | 모델·캐릭터 쇼케이스 | `models/index.html` | `/models/` | 「글로벌 모델·캐릭터 프로필 쇼케이스」 — 오리지널 IP 루나·크로미 프로필 카드 + 신예 모델 슬롯(SLOT A·B·C, OPENING SOON) + 스카우트·캐스팅 CTA(에볼브 톡·이메일), 카테고리 필터(전체·오리지널 IP·실사·AI 신예 모델), CollectionPage·ItemList·BreadcrumbList JSON-LD |
 
-- 공용 자산: `assets/onkum.css`(디자인 시스템·3단계 톤) · `assets/onkum.js`(톤·언어 전환, 복사·공유, QR 다이얼로그, 스크롤 리빌) · `assets/magazine.css` · `assets/magazine.js`(매거진 전용 — 15개국어 공통 UI · 한/영 본문 전환 `.tx-ko`/`.tx-en` · 카테고리 필터) · `assets/models.css` · `assets/models.js`(모델 쇼케이스 전용 — 같은 15개국어 UI · 한/영 전환 · 필터 all/original/rookie)
+- 공용 자산: `assets/onkum.css`(디자인 시스템·3단계 톤) · `assets/onkum.js`(톤·언어 전환, 복사·공유, QR 다이얼로그, 스크롤 리빌) · `assets/avatar.css` · `assets/avatar.js`(강마을 아바타 고르기 — 캐릭터 3종·배경 빛깔 5색·localStorage 유지·Canvas 1024×1024 PNG 저장) · `assets/magazine.css` · `assets/magazine.js`(매거진 전용 — 15개국어 공통 UI · 한/영 본문 전환 `.tx-ko`/`.tx-en` · 카테고리 필터) · `assets/models.css` · `assets/models.js`(모델 쇼케이스 전용 — 같은 15개국어 UI · 한/영 전환 · 필터 all/original/rookie)
 - 이미지: `assets/img/` (엠블럼·루나·크로미·강마을·대표 영상 9:16 썸네일·OG 1200×630·QR·별 배경)
 - `card/onkum-space.vcf` — 연락처(이름·공식 채널 5) 저장용 vCard 3.0
 - `robots.txt` · `sitemap.xml` · `llms.txt` · `.nojekyll`
@@ -46,6 +46,19 @@ LD_LIBRARY_PATH=/workspace/.local/syslib python3 scripts/qa_onkum_hub_1221.py
 - 5채널 링크 전 페이지 탑재(외부 링크 `target=_blank rel=noopener`) 확인
 - 전자명함: `.vcf` 200 · 다운로드 속성 · QR 다이얼로그 열기/닫기 · 복사 토스트 · QR 디코드(`https://onkumspace.github.io/hub/`)
 - 결과: `audit/onkum-hub-1221/qa.json`, 스크린샷: `screenshots/onkum-hub-1221/` (18장 + QR 다이얼로그 1장)
+
+## 강마을 아바타 고르기 (`#avatar`, 2027-01-02)
+
+홈페이지 세계관 섹션 바로 아래 — 「내 강마을 아바타 고르기」.
+
+- **선택 가능(실제 이미지 보유 3종)**: 루나 `luna-portrait.webp` · 크로미 `kromi-portrait.webp` · 강마을 `gangmaeul.webp`
+- **곧 합류(이미지 미공개 — 선택 불가, 1줄 티저만)**: 크로커 · 가매기 · 수수 · 카멜라
+- **배경 빛깔 5색**: 별빛 골드 `gold` · 오로라 민트 `mint` · 노을 핑크 `rose` · 밤하늘 블루 `sky` · 달빛 바이올렛 `violet` (CSS 레트 = `assets/avatar.css` / 캔버스 팔레트 = `assets/avatar.js` `BGS`, 같은 값 유지)
+- **유지**: 선택은 `localStorage` `onkum-avatar-char` · `onkum-avatar-bg`
+- **저장**: `✨ 아바타 이미지 저장` → Canvas 1024×1024 PNG 즉시 합성 → `gangmaeul-avatar-<char>-<bg>.png` 다운로드 (외부 API 0)
+- **15개국어**: `assets/onkum-i18n-15.js` `ONKUM_PAGE_15.home[lang].av.*` (18키 — 강마을 대사 `av.quote.gangmaeul` 은 기존 `quote.text` 재사용)
+- **확장(다음 아바타 6~7종)**: `assets/img/` 에 새 초상 이미지를 올리고 ① `index.html` 의 `.av-chip` 버튼 1개 ② `assets/avatar.js` 의 `CHARS` 1줄(`nameKey`·`roleKey`·`quoteKey` 는 i18n 키, 정사각 크롭이 필요하면 `crop`) ③ i18n 문구만 추가하면 배경 5색·PNG 저장·저장 유지가 그대로 붙는다.
+- 검증: `scripts/qa_onkum_avatar_0102.py` (로컬) / `--live` (라이브 MD5·저장) → `audit/onkum-avatar-0102/qa.json`, `screenshots/onkum-avatar-0102/`
 
 ## 배포
 
